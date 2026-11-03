@@ -12,7 +12,8 @@ Audit the pages that should be extracted, cited, or named by answer engines. Sep
 
 ## Research
 
-- Use `research_ai_visibility` on a small set of priority queries. Fig supports observed Google and ChatGPT visibility/citation data; `competitors` is ChatGPT-only. ChatGPT mention data is United States and English only.
+- Use `research_ai_visibility` on a small set of priority queries when you need observed Google and ChatGPT mention history; `competitors` is ChatGPT-only. ChatGPT mention data is United States and English only.
+- Use `probe_ai_answers` when you need a **live** generated answer from OpenAI, Gemini, Perplexity, or Claude (one `engine` per call, default 3 `samples`). Read `aggregate` for mention/citation rates and cited-domain stability; failed samples are not charged. Gemini probes are Gemini app/API answers grounded in Google Search — **not** Google AI Overviews on the SERP (use `get_serp` with async AI overview loading when SERP placement matters).
 - When the User wants to be named on commercial `best` / `top` / `vs` / `alternative` prompts, include those queries in the baseline and recheck the same arguments after owned-page or citability changes. Listicles help extraction and often appear in citation mixes; they are not a ChatGPT switch.
 - Read `fig/operator-memory.json` when present. Establish a baseline, target metric, business/conversion goal, observation window, assumptions, and confounders before interpreting visibility. Preserve the same query, country, language, platform, and format for rechecks. Do not invent mention or citation scores. If Search Console is connected, name GSC baselines from returned rows; if it is not, mark Search Console measurement unavailable. Never invent GSC clicks, impressions, CTR, position, or coverage counts.
 - Fetch the page, `robots.txt`, relevant headers/meta directives, sitemap/internal-link path, source HTML, rendered HTML, and JSON-LD. Inspect `llms.txt` only when it is already present or a named platform documents using it; Google says it is not required for Search or AI Overviews.
@@ -21,7 +22,7 @@ Audit the pages that should be extracted, cited, or named by answer engines. Sep
 
 Recheck the current platform rules before making an access recommendation: [Google AI features](https://developers.google.com/search/docs/appearance/ai-features), [Google's generative AI guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Google common crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers), [OpenAI crawlers](https://developers.openai.com/api/docs/bots), and [Anthropic crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler).
 
-Claude, Gemini, and Perplexity mention scores are not supplied by Fig. Say when a surface is unmeasured; never invent a score or citation.
+Observed Claude, Gemini, and Perplexity **mention index** scores are not in `research_ai_visibility`; use `probe_ai_answers` for live probes on those engines. Say when a surface is unmeasured; never invent a score or citation.
 
 ## Structured data
 
