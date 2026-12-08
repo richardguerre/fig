@@ -1,6 +1,6 @@
 # Fig
 
-Fig is agent-first SEO and AEO. It gives your AI agent live keyword, SERP, backlink and AI-visibility data through a hosted MCP server, plus specialist skills to audit pages, plan content, write, validate and track results. $20 one-time.
+Fig is a hosted SEO and AEO MCP server for AI agents. It gives your agent live keyword, SERP, backlink, and AI-visibility data, plus specialist skills to audit pages, plan content, write, validate, and track results. You sign in with GitHub or Google, so there are no SEO API keys to manage, and it works from Cursor and Claude Code. $20 one-time.
 
 ## Set up
 
